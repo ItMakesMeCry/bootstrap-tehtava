@@ -1,7 +1,514 @@
-.nav-link8 {
-    color: #ffffff;
+* {
+    box-sizing: border-box;
+}
+
+/* Perusasetukset ja värit */
+:root {
+    --nav-start: #1d4ed8;
+    --nav-end: #4f46e5;
+    --nav-text: #ffffff;
+    --accent: #fbbf24;
+    --page-bg: #f4f7fb;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+    background:
+        radial-gradient(circle at top right, rgba(79, 70, 229, 0.10), transparent 30rem),
+        var(--page-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigaatio ja mobiilivalikon painike */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--nav-start), var(--nav-end));
+    box-shadow: 0 8px 24px rgba(30, 64, 175, 0.22);
+}
+
+.nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+}
+
+.brand {
+    color: var(--nav-text);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
     text-decoration: none;
-    padding: 10px 15px;
-    transition: background-color 0.3s ease;
+}
+
+.main-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 650;
+    text-decoration: none;
+    transition: 180ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.main-nav a.active {
+    color: #1e293b;
+    background: var(--accent);
+    box-shadow: 0 5px 14px rgba(251, 191, 36, 0.28);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transition: 180ms ease;
+}
+
+/* Sivun sisältölaatikko */
+.page-content {
+    min-height: 330px;
+    margin-top: 36px;
+    margin-bottom: 36px;
+    padding: 42px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 45px rgba(30, 41, 59, 0.10);
+}
+
+.page-content h1 {
+    margin-bottom: 18px;
+    color: #1e293b;
+    font-weight: 800;
+}
+
+.page-content p {
+    max-width: 700px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+/* Kuvakarusellin tyyli */
+.photo-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    margin: auto;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.carousel-slide {
+    display: none;
+    width: 100%;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-slide img {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 58vh, 620px);
+    object-fit: cover;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.65);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.carousel-arrow:hover,
+.carousel-arrow:focus-visible {
+    background: #4f46e5;
+}
+
+.carousel-prev {
+    left: 20px;
+}
+
+.carousel-next {
+    right: 20px;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.carousel-dot.active {
+    background: #fbbf24;
+}
+
+/* Ruudukko */
+.grid-page {
+    margin-bottom: 36px;
+}
+
+.grid-image {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.12);
+}
+
+.grid-text {
+    display: flex;
+    min-height: 320px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.12);
+}
+
+.grid-text h2 {
+    margin-bottom: 16px;
+}
+
+/* Kortit */
+.cards {
+    display: flex;
+    gap: 24px;
+}
+
+.card-item {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.12);
+}
+
+.card-item img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.card-text {
+    padding: 20px;
+}
+
+.card-text h2 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.card-text p {
+    margin: 0;
+}
+
+/* Accordion */
+.accordion-gallery {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.accordion-gallery .accordion-item {
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.accordion-gallery .accordion-button {
+    font-weight: 700;
+}
+
+.accordion-gallery .accordion-button:not(.collapsed) {
+    color: #1e293b;
+    background: #eef2ff;
+    box-shadow: none;
+}
+
+.accordion-content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.accordion-content img {
+    width: 42%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.accordion-content p {
+    flex: 1;
+    margin: 0;
+}
+
+/* Henkilötaulukko */
+.staff-table-wrap {
+    overflow-x: auto;
+}
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.staff-table th,
+.staff-table td {
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+}
+
+.staff-table th {
+    color: #ffffff;
+    background: #4f46e5;
+}
+
+.staff-table tbody tr:nth-child(1),
+.staff-table tbody tr:nth-child(1):hover {
+    background: #eff6ff !important;
+}
+
+.staff-table tbody tr:nth-child(2),
+.staff-table tbody tr:nth-child(2):hover {
+    background: #eef2ff !important;
+}
+
+.staff-table tbody tr:nth-child(3),
+.staff-table tbody tr:nth-child(3):hover {
+    background: #faf5ff !important;
+}
+
+.staff-table tbody tr:hover {
+    background: inherit;
+}
+
+.staff-table a,
+.staff-table a:link,
+.staff-table a:visited,
+.staff-table a:hover,
+.staff-table a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Sivuston footer */
+.site-footer {
+    min-height: 76px;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--nav-start), var(--nav-end));
+    color: var(--nav-text);
+    box-shadow: 0 -8px 24px rgba(30, 64, 175, 0.22);
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+/* Mobiilityylit */
+@media (max-width: 768px) {
+    .nav-wrap {
+        position: relative;
+        min-height: 68px;
+    }
+
+    .brand {
+        font-size: 1.15rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 68px;
+        left: 12px;
+        right: 12px;
+        display: none;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 14px;
+        background: #3730a3;
+        box-shadow: 0 14px 30px rgba(30, 64, 175, 0.32);
+    }
+
+    .main-nav.open {
+        display: block;
+    }
+
+    .main-nav ul {
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .main-nav a {
+        border-radius: 8px;
+    }
+
+    .page-content {
+        margin-top: 24px;
+        margin-bottom: 24px;
+        padding: 28px 22px;
+        border-radius: 14px;
+    }
+
+    .carousel-slide img {
+        height: 330px;
+    }
+
+    .carousel-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .carousel-prev {
+        left: 10px;
+    }
+
+    .carousel-next {
+        right: 10px;
+    }
+
+    .cards {
+        display: flex !important;
+        width: 100%;
+        flex-direction: column !important;
+        gap: 20px;
+    }
+
+    .card-item {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+        height: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .card-item img {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: 320px;
+        object-fit: cover;
+    }
+
+    .card-text {
+        display: block !important;
+        width: 100%;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .grid-page {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .accordion-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .accordion-content img {
+        width: 100%;
+        max-height: 280px;
+    }
+
+    .staff-table {
+        min-width: 620px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
 

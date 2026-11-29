@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kortit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Header ja navigaatio -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html">Digitekniikat</a>
+
+            <button class="menu-toggle" aria-label="Avaa valikko" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" aria-label="Päävalikko">
+                <ul>
+                    <li><a href="index.html">Etusivu</a></li>
+                    <li><a href="sivu2.html">Kuvakaruselli</a></li>
+                    <li><a href="sivu3.html">Ruudukko</a></li>
+                    <li><a href="sivu4.html" class="active">Kortit</a></li>
+                    <li><a href="sivu5.html">Haitari</a></li>
+                    <li><a href="sivu6.html">Taulukko</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kolme responsiivista korttia -->
+    <main class="container page-content">
+        <h1 class="text-start my-4">Kortit</h1>
+        <section class="cards" aria-label="Luovat kortit">
+            <article class="card-item">
+                <img src="valokuvat/luova5.jpg" alt="Luova valokuva 5">
+                <div class="card-text">
+                    <h2>Ensimmäinen kortti</h2>
+                    <p>Tähän tulee kuvatekstiä.</p>
+                </div>
+            </article>
+
+            <article class="card-item">
+                <img src="valokuvat/luova10.jpg" alt="Luova valokuva 10">
+                <div class="card-text">
+                    <h2>Toinen kortti</h2>
+                    <p>Tähän tulee kuvatekstiä.</p>
+                </div>
+            </article>
+
+            <article class="card-item">
+                <img src="valokuvat/luova3.jpg" alt="Luova valokuva 3">
+                <div class="card-text">
+                    <h2>Kolmas kortti</h2>
+                    <p>Tähän tulee kuvatekstiä.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Alatunniste -->
+    <footer class="site-footer">
+        <p>Digitekniikat 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

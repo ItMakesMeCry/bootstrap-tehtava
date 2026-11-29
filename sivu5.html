@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haitari</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Header ja navigaatio -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html">Digitekniikat</a>
+
+            <button class="menu-toggle" aria-label="Avaa valikko" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" aria-label="Päävalikko">
+                <ul>
+                    <li><a href="index.html">Etusivu</a></li>
+                    <li><a href="sivu2.html">Kuvakaruselli</a></li>
+                    <li><a href="sivu3.html">Ruudukko</a></li>
+                    <li><a href="sivu4.html">Kortit</a></li>
+                    <li><a href="sivu5.html" class="active">Haitari</a></li>
+                    <li><a href="sivu6.html">Taulukko</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Accordion-haitari kolmella osiolla -->
+    <main class="container page-content">
+        <h1 class="text-start my-4">Haitari</h1>
+
+        <div class="accordion accordion-flush accordion-gallery" id="page5Accordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionSection1" aria-expanded="false" aria-controls="accordionSection1">
+                        Ensimmäinen osio
+                    </button>
+                </h2>
+                <div id="accordionSection1" class="accordion-collapse collapse" data-bs-parent="#page5Accordion">
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <img src="valokuvat/luova15.jpg" alt="Luova valokuva 15">
+                            <p>Tähän tulee kuvatekstiä.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionSection2" aria-expanded="false" aria-controls="accordionSection2">
+                        Toinen osio
+                    </button>
+                </h2>
+                <div id="accordionSection2" class="accordion-collapse collapse" data-bs-parent="#page5Accordion">
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <img src="valokuvat/luova12.jpg" alt="Luova valokuva 12">
+                            <p>Tähän tulee kuvatekstiä.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionSection3" aria-expanded="false" aria-controls="accordionSection3">
+                        Kolmas osio
+                    </button>
+                </h2>
+                <div id="accordionSection3" class="accordion-collapse collapse" data-bs-parent="#page5Accordion">
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <img src="valokuvat/luova10.jpg" alt="Luova valokuva 10">
+                            <p>Tähän tulee kuvatekstiä.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Alatunniste -->
+    <footer class="site-footer">
+        <p>Digitekniikat 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
