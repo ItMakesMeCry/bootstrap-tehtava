@@ -1,7 +1,7 @@
-// Navigaation valinta
+/* Navigaation valinta */
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
-// Mobiilivalikon avaaminen ja sulkeminen
+/* Mobiilivalikon avaaminen ja sulkeminen */
 if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
         const isOpen = mainNav.classList.toggle('open');
@@ -28,7 +28,9 @@ if (menuToggle && mainNav) {
     });
 }
 
-// Kuvakarusellin vaihto
+/* Kuvakarusellin elementti */
+const carousel = document.querySelector('.photo-carousel');
+/* Kuvakarusellin vaihto */
 if (carousel) {
     const slides = carousel.querySelectorAll('.carousel-slide');
     const dots = carousel.querySelectorAll('.carousel-dot');
@@ -36,7 +38,7 @@ if (carousel) {
     const nextButton = carousel.querySelector('.carousel-next');
     let currentSlide = 0;
 
-    // Näytä valittu kuva
+    /* Näytä valittu kuva */
     function showSlide(index) {
         currentSlide = (index + slides.length) % slides.length;
 
@@ -49,7 +51,7 @@ if (carousel) {
         });
     }
 
-    // Edellinen ja seuraava kuva
+    /* Edellinen ja seuraava kuva */
     previousButton.addEventListener('click', () => showSlide(currentSlide - 1));
     nextButton.addEventListener('click', () => showSlide(currentSlide + 1));
 
@@ -57,7 +59,7 @@ if (carousel) {
         dot.addEventListener('click', () => showSlide(dotIndex));
     });
 
-    // Vaihtaminen nuolinäppäimillä
+    /* Vaihtaminen nuolinäppäimillä */
     document.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft') {
             showSlide(currentSlide - 1);

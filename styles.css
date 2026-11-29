@@ -136,6 +136,7 @@ body {
 .carousel-slide {
     display: none;
     width: 100%;
+    position: relative;
 }
 
 .carousel-slide.active {
@@ -147,6 +148,22 @@ body {
     width: 100%;
     height: clamp(320px, 58vh, 620px);
     object-fit: cover;
+}
+
+.carousel-caption-text {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    z-index: 9;
+    margin: 0;
+    padding: 8px 14px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px #000000;
+    background: rgba(15, 23, 42, 0.75);
+    font-size: 0.875rem;
+    white-space: nowrap;
 }
 
 .carousel-arrow {
